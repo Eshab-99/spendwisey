@@ -1,0 +1,875 @@
+
+/* =========================================
+   SPENDWISE - PREMIUM FINANCE DASHBOARD
+========================================= */
+
+/* 1. GLOBAL RESET */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #16a36a;
+    --primary-dark: #108453;
+    --primary-light: #e8f7ef;
+
+    --dark: #172b26;
+    --sidebar: #142a25;
+
+    --background: #f6f8f7;
+    --white: #ffffff;
+
+    --text: #24332e;
+    --muted: #89968f;
+
+    --border: #e9efeb;
+
+    --red: #e45c5c;
+    --red-light: #fff0ef;
+
+    --shadow: 0 5px 25px rgba(26, 55, 42, 0.045);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* 2. MAIN LAYOUT */
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* 3. SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    min-width: 255px;
+    background: var(--sidebar);
+    color: white;
+
+    padding: 35px 22px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+
+    margin-bottom: 55px;
+    color: white;
+}
+
+.logo::first-letter {
+    color: #4ed59a;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar nav a {
+    text-decoration: none;
+    color: #a9bcb4;
+
+    padding: 13px 16px;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: all 0.25s ease;
+}
+
+.sidebar nav a:hover {
+    background: rgba(255,255,255,0.08);
+    color: white;
+    transform: translateX(3px);
+}
+
+.sidebar nav a.active {
+    background: #1b4838;
+    color: #63e0a4;
+    font-weight: 600;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 18px;
+
+    background: rgba(255,255,255,0.06);
+    border-radius: 12px;
+
+    color: #9aafa5;
+    font-size: 12px;
+}
+
+.sidebar-bottom h4 {
+    color: white;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* 4. MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 38px 45px;
+}
+
+/* 5. HEADER */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 38px;
+}
+
+.header h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--dark);
+}
+
+.header p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.avatar {
+    height: 43px;
+    width: 43px;
+
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--primary-light);
+    color: var(--primary);
+
+    font-weight: 700;
+    border: 2px solid white;
+    box-shadow: var(--shadow);
+}
+
+/* 6. SUMMARY CARDS */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+
+    margin-bottom: 28px;
+}
+
+.card {
+    background: var(--white);
+    padding: 27px;
+
+    border-radius: 16px;
+    border: 1px solid var(--border);
+
+    box-shadow: var(--shadow);
+
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(26, 55, 42, 0.08);
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+
+    margin-bottom: 12px;
+}
+
+.card h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1px;
+
+    margin-bottom: 8px;
+}
+
+.card span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.income-card {
+    border-top: 3px solid var(--primary);
+}
+
+.income-card h2 {
+    color: var(--primary);
+}
+
+.expense-card {
+    border-top: 3px solid var(--red);
+}
+
+.expense-card h2 {
+    color: var(--red);
+}
+
+.balance-card {
+    border-top: 3px solid #5277e8;
+}
+
+.balance-card h2 {
+    color: #5277e8;
+}
+
+/* 7. SECTION STYLING */
+
+.overview,
+.transactions,
+.add-transaction {
+    background: var(--white);
+
+    padding: 28px;
+    border-radius: 16px;
+
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+
+    margin-bottom: 26px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 25px;
+}
+
+.section-heading h2,
+.add-transaction h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.section-heading span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.section-heading a {
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.section-heading a:hover {
+    color: var(--primary-dark);
+}
+
+/* 8. FINANCIAL OVERVIEW */
+
+.overview-content {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.overview-item {
+    padding: 20px;
+
+    border-radius: 12px;
+    background: #f8faf9;
+
+    transition: background 0.25s ease;
+}
+
+.overview-item:hover {
+    background: var(--primary-light);
+}
+
+.overview-item p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.overview-item h3 {
+    color: var(--dark);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+/* 9. TRANSACTIONS TABLE */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+th {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+th, td {
+    padding: 18px 13px;
+    text-align: left;
+
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+tbody tr {
+    transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+    background: #f8fbf9;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.positive {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.negative {
+    color: var(--red);
+    font-weight: 700;
+}
+
+/* 10. ADD TRANSACTION FORM */
+
+.add-transaction h2 {
+    margin-bottom: 25px;
+}
+
+form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+input, select {
+    width: 100%;
+
+    padding: 13px 15px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    background: #fafcfb;
+    color: var(--text);
+
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+
+    transition: all 0.25s ease;
+}
+
+input::placeholder {
+    color: #aab5af;
+}
+
+input:hover, select:hover {
+    border-color: #b7d9c7;
+}
+
+input:focus, select:focus {
+    background: white;
+    border-color: var(--primary);
+
+    box-shadow: 0 0 0 3px rgba(22, 163, 106, 0.10);
+}
+
+/* 11. BUTTON */
+
+button {
+    grid-column: 1 / -1;
+
+    padding: 14px 20px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: var(--primary);
+    color: white;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+
+    box-shadow: 0 6px 15px rgba(22, 163, 106, 0.2);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* 12. FOOTER */
+
+footer {
+    text-align: center;
+    padding: 20px;
+
+    font-size: 12px;
+    color: var(--muted);
+}
+/* 12.1 REPORTS & SETTINGS SECTIONS */
+
+.reports,
+.settings {
+    background: var(--white);
+
+    padding: 28px;
+    border-radius: 16px;
+
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+
+    margin-bottom: 26px;
+}
+
+.settings h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dark);
+
+    margin-bottom: 25px;
+}
+
+/* Reports - summary boxes */
+
+.report-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+
+    margin-bottom: 30px;
+}
+
+.report-box {
+    padding: 20px;
+
+    border-radius: 12px;
+    background: #f8faf9;
+
+    transition: background 0.25s ease;
+}
+
+.report-box:hover {
+    background: var(--primary-light);
+}
+
+.report-box p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.report-box h3 {
+    color: var(--dark);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+/* Reports - category bars */
+
+.report-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--dark);
+
+    margin-bottom: 18px;
+}
+
+.category-report {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.category-info {
+    display: flex;
+    justify-content: space-between;
+
+    margin-bottom: 8px;
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.category-info span:last-child {
+    color: var(--muted);
+}
+
+.bar {
+    height: 9px;
+
+    background: var(--border);
+    border-radius: 10px;
+
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+
+    background: var(--primary);
+    border-radius: 10px;
+
+    transition: width 0.4s ease;
+}
+
+.empty-text {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Settings - danger zone */
+
+.danger-zone {
+    margin-top: 32px;
+    padding: 22px;
+
+    border: 1px solid #f6d3d1;
+    border-radius: 12px;
+    background: var(--red-light);
+}
+
+.danger-zone h3 {
+    color: var(--red);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.danger-zone p {
+    color: var(--muted);
+    font-size: 13px;
+
+    margin: 6px 0 16px;
+}
+
+#clearData {
+    background: var(--red);
+}
+
+#clearData:hover {
+    background: #cf4a4a;
+    box-shadow: 0 6px 15px rgba(228, 92, 92, 0.2);
+}
+/* 12.2 LOGIN SCREEN */
+
+body.logged-out .app {
+    display: none;
+}
+
+body:not(.logged-out) .auth-screen {
+    display: none;
+}
+
+.auth-screen {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: var(--sidebar);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 400px;
+
+    background: var(--white);
+    padding: 36px 32px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.auth-logo {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--dark);
+}
+
+.auth-logo::first-letter {
+    color: var(--primary);
+}
+
+.auth-subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 6px 0 24px;
+}
+
+.auth-card form {
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.auth-error {
+    color: var(--red);
+    font-size: 13px;
+    min-height: 18px;
+}
+
+.auth-divider {
+    text-align: center;
+    margin: 20px 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.google-btn {
+    width: 100%;
+    background: var(--white);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.google-btn:hover {
+    background: #f8faf9;
+    box-shadow: none;
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.auth-switch a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.logout-btn {
+    grid-column: auto;
+    padding: 8px 14px;
+    font-size: 12px;
+    background: var(--red-light);
+    color: var(--red);
+}
+
+.logout-btn:hover {
+    background: #ffe1df;
+    box-shadow: none;
+}
+/* 13. RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+
+    .main-content {
+        padding: 30px 25px;
+    }
+
+    .sidebar {
+        width: 220px;
+        min-width: 220px;
+    }
+
+    .summary {
+        gap: 14px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .card h2 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 850px) {
+
+    .app {
+        flex-direction: column;
+    }
+        .report-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .reports,
+    .settings {
+        padding: 20px 15px;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        padding: 20px;
+    }
+
+    .logo {
+        margin-bottom: 18px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .balance-card {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .main-content {
+        padding: 22px 15px;
+    }
+        .report-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .reports,
+    .settings {
+        padding: 20px 15px;
+    }
+
+    .header {
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .profile span {
+        display: none;
+    }
+
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+    .balance-card {
+        grid-column: auto;
+    }
+
+    .overview-content {
+        grid-template-columns: 1fr;
+    }
+
+    .overview,
+    .transactions,
+    .add-transaction {
+        padding: 20px 15px;
+    }
+
+    .section-heading h2,
+    .add-transaction h2 {
+        font-size: 16px;
+    }
+
+    form {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar nav {
+        gap: 5px;
+    }
+
+    .sidebar nav a {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+}

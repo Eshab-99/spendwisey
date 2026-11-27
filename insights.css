@@ -1,0 +1,86 @@
+/* =========================================
+   SPENDWISEY - MONTHLY COMPARISON STYLES
+   ========================================= */
+
+.insights {
+    margin-top: 30px;
+}
+
+.insights .section-heading {
+    margin-bottom: 15px;
+}
+
+.insights select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(128, 128, 128, 0.4);
+    background: transparent;
+    color: inherit;
+    font-size: 14px;
+}
+
+/* Three boxes: this month, last month, difference */
+.compare-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.compare-box {
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+.compare-box p {
+    font-size: 14px;
+    opacity: 0.7;
+    margin-bottom: 6px;
+}
+
+.compare-box h3 {
+    font-size: 18px;
+}
+
+/* Category changes table */
+.category-compare {
+    margin-bottom: 25px;
+}
+
+.category-compare-row {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1fr;
+    gap: 10px;
+    padding: 10px 4px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+    font-size: 14px;
+}
+
+.category-compare-head {
+    font-weight: 600;
+    opacity: 0.7;
+}
+
+/* Suggestions */
+.suggestion-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.suggestion-list li {
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    border-left: 4px solid #4f46e5;
+    background: rgba(79, 70, 229, 0.08);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+    .category-compare-row {
+        grid-template-columns: 1fr 1fr;
+    }
+}

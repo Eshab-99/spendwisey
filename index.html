@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendWisey | Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="insights.css">
+    <link rel="stylesheet" href="theme.css">
+</head>
+
+<body class="logged-out">   
+    <!-- Login Screen -->
+<div class="auth-screen" id="authScreen">
+    <div class="auth-card">
+
+        <h2 class="auth-logo">SpendWisey.</h2>
+        <p class="auth-subtitle" id="authSubtitle">Log in to manage your money</p>
+
+        <form id="authForm">
+
+            <div class="form-group" id="nameGroup" style="display: none;">
+                <label for="authName">Your Name</label>
+                <input type="text" id="authName" placeholder="Enter your name">
+            </div>
+
+            <div class="form-group">
+                <label for="authEmail">Email</label>
+                <input type="email" id="authEmail" placeholder="you@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="authPassword">Password</label>
+                <input type="password" id="authPassword" placeholder="At least 6 characters" required>
+            </div>
+            <a href="#" id="forgotPassword" class="forgot-link">Forgot password?</a>
+
+            <p class="auth-error" id="authError"></p>
+
+            <button type="submit" id="authSubmit">Log In</button>
+
+        </form>
+
+        <div class="auth-divider"><span>or</span></div>
+
+        <button type="button" id="googleBtn" class="google-btn">Continue with Google</button>
+
+        <p class="auth-switch">
+            <span id="switchText">Don't have an account?</span>
+            <a href="#" id="switchMode">Sign up</a>
+        </p>
+
+    </div>
+</div>
+    <div class="app">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+            <h2 class="logo">SpendWisey.</h2>
+
+            <nav>
+                <a href="#" class="active">Dashboard</a>
+                <a href="#transactions">Transactions</a>
+                <a href="#add-transaction">Add Transaction</a>
+                <a href="#reports">Reports</a>
+                <a href="#settings">Settings</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>Personal Finance Manager</p>
+                <h4>Spend smarter!</h4>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="header">
+
+                <div>
+                    <h1>Dashboard</h1>
+                    
+                    <p>Hey, Welcome back! Here's your financial overview.</p>
+                </div>
+                <div class="profile">
+                 <a href="#add-transaction" class="add-money-btn">+ Add money</a>
+                    <div class="avatar">U</div>
+                    <span>User</span>
+                    <button type="button" id="logoutBtn" class="logout-btn">Log out</button>
+                    </div>
+            </header>
+
+            <!-- Summary Cards -->
+
+    <section class="summary">
+
+        <div class="card budget-card">
+    <p>Total Budget</p>
+    <h2 id="totalBudgetCard">Rs. 0</h2>
+    <span id="budgetCardNote">Set it in Settings</span>
+</div>
+
+        <div  class="card income-card">
+         <p>Total Income</p>
+            <h2 id="totalIncome">Rs. 0</h2>
+            <span>This month</span>
+    </div>
+
+    <div class="card expense-card">
+        <p>Total Expenses</p>
+        <h2 id="totalExpenses">Rs. 0</h2>
+        <span>This month</span>
+    </div>
+
+    <div class="card balance-card">
+        <p>Remaining Balance</p>
+        <h2 id="totalBalance">Rs. 0</h2>
+        <span>This month</span>
+    </div>
+
+</section>
+
+
+            <!-- Overview -->
+            <section class="overview" id="overview">
+
+                <div class="section-heading">
+                    <h2>Financial Overview</h2>
+                    <span>November 2026</span>
+                </div>
+
+                <div class="overview-content">
+                    <div class="overview-item">
+    <p>Monthly Budget</p>
+    <h3 id="overviewBudget">Rs. 0</h3>
+</div>
+
+    <div class="overview-item">
+    <p>Monthly Income</p>
+    <h3 id="overviewIncome">Rs. 0</h3>
+</div>
+
+<div class="overview-item">
+    <p>Monthly Expenses</p>
+    <h3 id="overviewExpenses">Rs. 0</h3>
+</div>
+
+<div class="overview-item">
+    <p>Monthly Savings</p>
+    <h3 id="overviewSavings">Rs. 0</h3>
+</div>
+  </div>
+  </section>
+
+  <!-- chart section -->    
+       <section class="chart-section" id="chart-section">
+
+    <div class="section-heading">
+        <h2>Income vs Expenses</h2>
+        <span>Last 6 months</span>
+    </div>
+
+    <div class="chart-box">
+        <canvas id="monthlyChart"></canvas>
+    </div>
+
+</section>
+            
+
+
+            <!-- Transactions -->
+            <section class="transactions" id="transactions">
+
+                <div class="section-heading">
+                    <h2>Recent Transactions</h2>
+                    <a href="#transactions">View all</a>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Transaction</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transactionList">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- Add Transaction -->
+            <section class="add-transaction" id="add-transaction">
+
+                <h2>Add New Transaction</h2>
+
+                <form id="transactionForm">
+
+                    <div class="form-group">
+                        <label for="title">Transaction Title</label>
+                        <input
+                            type="text"
+                            id="title"
+                            placeholder="e.g. Groceries required">
+                    
+                        
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Amount (NPR)</label>
+                        <input
+                            type="number"
+                            id="amount"
+                            placeholder="Enter amount"
+                            min="1"
+                            step="1"
+                           
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="type">Transaction Type</label>
+                        <select id="type" required>
+                            <option value="">Select type</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="">Select category</option>
+                            <option>Food</option>
+                            <option>Travel</option>
+                            <option>Shopping</option>
+                            <option>Education</option>
+                            <option>Bills</option>
+                            <option>Salary</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+
+                    <button type="submit">Add Transaction</button>
+
+                </form>
+
+            </section>
+        
+<<!-- Reports -->
+<section class="reports" id="reports">
+
+    <div class="section-heading">
+        <h2>Reports</h2>
+        <span id="reportMonth">This month</span>
+    </div>
+
+    <div class="report-summary">
+        <div class="report-box">
+            <p>Highest Spending Category</p>
+            <h3 id="topCategory">-</h3>
+        </div>
+        <div class="report-box">
+            <p>Total Transactions</p>
+            <h3 id="transactionCount">0</h3>
+        </div>
+        <div class="report-box">
+            <p>Savings Rate</p>
+            <h3 id="savingsRate">0%</h3>
+        </div>
+    </div>
+
+    <h3 class="report-title">Spending by Category</h3>
+    <p id="budgetStatus"></p>
+    <div id="categoryReport" class="category-report">
+        <p class="empty-text">No expenses yet.</p>
+    </div>
+    <div class="insights">
+
+    <div class="section-heading">
+        <h3 class="report-title">Monthly Comparison</h3>
+        <select id="insightMonth"></select>
+    </div>
+
+    <div id="monthCompare" class="compare-grid"></div>
+
+    <h3 class="report-title">Category Changes</h3>
+    <div id="categoryCompare" class="category-compare"></div>
+
+    <h3 class="report-title">Suggestions</h3>
+    <ul id="suggestionList" class="suggestion-list"></ul>
+
+</div>
+
+</section>
+
+
+<!-- Settings -->
+<section class="settings" id="settings">
+
+    <h2>Settings</h2>
+
+    <form id="settingsForm">
+
+        <div class="form-group">
+            <label for="userName">Your Name</label>
+            <input type="text" id="userName" placeholder="Enter your name">
+        </div>
+        <div class="form-group">
+    <label for="budgetMonth">Month</label>
+    <input type="month" id="budgetMonth">
+</div>
+
+<div class="form-group">
+    <label for="monthlyBudget">Budget for this month (NPR)</label>
+    <input type="number" id="monthlyBudget" placeholder="e.g. 30000" min="0">
+</div>
+        <button type="submit">Save Settings</button>
+
+    </form>
+
+    <div class="danger-zone">
+        <h3 class="report-title budget-title">Saved Budgets</h3>
+<div id="budgetList" class="budget-list"></div>
+        <h3>Danger Zone</h3>
+        <p>This will delete all your transactions. You cannot undo this.</p>
+        <button type="button" id="clearData">Clear All Data</button>
+    </div>
+
+</section>
+
+
+            <footer>
+                <p> 2026 SpendWise. Manage your money wisely.</p>
+            </footer>
+
+        </main>
+
+    </div>
+    <div class="modal" id="profileModal" hidden>
+    <div class="modal-card">
+
+        <div class="modal-head">
+            <h2>Profile Settings</h2>
+            <button type="button" id="closeProfile" class="modal-close">&times;</button>
+        </div>
+
+        <div class="photo-row">
+            <div class="avatar-large" id="profileAvatarLarge">U</div>
+            <div class="photo-actions">
+                <label for="photoInput" class="photo-btn">Change photo</label>
+                <input type="file" id="photoInput" accept="image/*" hidden>
+                <button type="button" id="removePhoto" class="link-btn">Remove photo</button>
+            </div>
+        </div>
+
+        <p class="profile-email" id="profileEmail"></p>
+        <p class="profile-message" id="photoMessage"></p>
+
+        <form id="passwordForm">
+            <h3>Change password</h3>
+
+            <div class="form-group">
+                <label for="currentPassword">Current password</label>
+                <input type="password" id="currentPassword" autocomplete="current-password">
+            </div>
+
+            <div class="form-group">
+                <label for="newPassword">New password</label>
+                <input type="password" id="newPassword" placeholder="At least 6 characters" autocomplete="new-password">
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm new password</label>
+                <input type="password" id="confirmPassword" autocomplete="new-password">
+            </div>
+
+            <p class="profile-message" id="passwordMessage"></p>
+
+            <button type="submit">Update password</button>
+        </form>
+
+        <div class="reset-box" id="resetBox">
+            <h3>Forgot your password?</h3>
+            <p>We will send a reset link to your email.</p>
+            <button type="button" id="sendResetBtn" class="secondary-btn">Send reset email</button>
+            <p class="profile-message" id="resetMessage"></p>
+        </div>
+
+        <p class="google-note" id="googleNote" hidden>
+            You signed in with Google, so there is no password to change here.
+        </p>
+
+    </div>
+</div>
+<script type="module" src="auth.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="insights.js"></script>
+<script src="charts.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

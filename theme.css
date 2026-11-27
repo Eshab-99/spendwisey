@@ -1,0 +1,669 @@
+/* =========================================
+   SPENDWISEY - NEW LOOK (STEP 1: LAYOUT + COLORS)
+   Load this AFTER style.css and insights.css.
+   It only overrides colors and layout, so nothing breaks.
+========================================= */
+
+/* 1. NEW COLORS */
+
+:root {
+    --primary: #2f7bff;
+    --primary-dark: #1f63d8;
+    --primary-light: #eaf1ff;
+
+    --dark: #1b2437;
+    --sidebar: #ffffff;
+
+    --background: #e6eefb;
+    --white: #ffffff;
+
+    --text: #26324a;
+    --muted: #8a94a8;
+
+    --border: #edf0f6;
+
+    --red: #f5683c;
+    --red-light: #fff0ea;
+
+    --green: #1fb26b;
+    --green-light: #e5f8ee;
+
+    --shadow: 0 6px 24px rgba(47, 80, 140, 0.06);
+}
+
+/* Income = green, expense = orange (used in amounts and tips) */
+.positive {
+    color: var(--green);
+}
+
+.negative {
+    color: var(--red);
+}
+
+/* 2. SOFT BLUE BACKGROUND + ONE BIG ROUNDED CARD */
+
+body {
+    background: linear-gradient(135deg, #eaf1fd 0%, #c9dcf7 100%);
+    background-attachment: fixed;
+}
+
+.app {
+    max-width: 1400px;
+    min-height: calc(100vh - 56px);
+    margin: 28px auto;
+
+    background: #f6f8fc;
+    border-radius: 28px;
+    overflow: hidden;
+
+    box-shadow: 0 20px 60px rgba(47, 80, 140, 0.15);
+}
+
+/* 3. SIDEBAR (white, blue active button) */
+
+.sidebar {
+    background: var(--white);
+    color: var(--text);
+    border-right: 1px solid var(--border);
+}
+
+.logo {
+    color: var(--dark);
+}
+
+.logo::first-letter {
+    color: var(--primary);
+}
+
+.sidebar nav a {
+    color: var(--muted);
+}
+
+.sidebar nav a:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.sidebar nav a.active {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 6px 16px rgba(47, 123, 255, 0.3);
+}
+
+.sidebar-bottom {
+    background: var(--primary-light);
+    color: var(--muted);
+}
+
+.sidebar-bottom h4 {
+    color: var(--dark);
+}
+
+/* 4. TOP BAR */
+
+.header {
+    margin-bottom: 30px;
+}
+
+.avatar {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.profile {
+    gap: 14px;
+}
+
+/* New "Add money" button (link that jumps to the form) */
+.add-money-btn {
+    padding: 10px 18px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    background: var(--white);
+    color: var(--dark);
+
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+    box-shadow: var(--shadow);
+    transition: all 0.25s ease;
+}
+
+.add-money-btn:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+/* 5. CARDS AND SECTIONS (rounder, softer) */
+
+.card,
+.overview,
+.transactions,
+.add-transaction,
+.reports,
+.settings {
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+/* Remove the colored top lines, color the numbers instead */
+.income-card,
+.expense-card,
+.balance-card {
+    border-top: 1px solid var(--border);
+}
+
+.income-card h2 {
+    color: var(--primary);
+}
+
+.expense-card h2 {
+    color: var(--red);
+}
+
+.balance-card h2 {
+    color: var(--dark);
+}
+
+.card:hover {
+    box-shadow: 0 14px 32px rgba(47, 80, 140, 0.1);
+}
+
+.overview-item,
+.report-box {
+    background: #f6f8fc;
+    border-radius: 14px;
+}
+
+.overview-item:hover,
+.report-box:hover {
+    background: var(--primary-light);
+}
+
+tbody tr:hover {
+    background: #f6f9ff;
+}
+
+/* 6. FORMS AND BUTTONS */
+
+input,
+select {
+    background: #f8faff;
+    border-radius: 12px;
+}
+
+input:hover,
+select:hover {
+    border-color: #c5d6f5;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(47, 123, 255, 0.12);
+}
+
+button {
+    border-radius: 12px;
+}
+
+button:hover {
+    box-shadow: 0 8px 18px rgba(47, 123, 255, 0.25);
+}
+
+#clearData {
+    background: var(--red);
+}
+
+#clearData:hover {
+    background: #e0552a;
+    box-shadow: 0 8px 18px rgba(245, 104, 60, 0.25);
+}
+
+.danger-zone {
+    border-radius: 14px;
+    border-color: #ffd9cb;
+}
+
+.logout-btn {
+    background: var(--red-light);
+    color: var(--red);
+}
+
+.logout-btn:hover {
+    background: #ffe2d6;
+    box-shadow: none;
+}
+
+.google-btn {
+    background: var(--white);
+    color: var(--text);
+}
+
+.google-btn:hover {
+    background: #f6f9ff;
+    box-shadow: none;
+}
+
+/* 7. REPORT BARS AND TIPS */
+
+.bar-fill {
+    background: var(--primary);
+}
+
+.suggestion-list li {
+    border-left-color: var(--primary);
+    background: var(--primary-light);
+}
+
+/* 8. LOGIN SCREEN */
+
+.auth-screen {
+    background: linear-gradient(135deg, #eaf1fd 0%, #c9dcf7 100%);
+}
+
+.auth-card {
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(47, 80, 140, 0.15);
+}
+
+.auth-logo {
+    color: var(--dark);
+}
+
+.auth-logo::first-letter {
+    color: var(--primary);
+}
+
+.auth-switch a {
+    color: var(--primary);
+}
+
+/* 9. PHONES AND TABLETS */
+
+@media (max-width: 850px) {
+    .app {
+        margin: 0;
+        min-height: 100vh;
+        border-radius: 0;
+    }
+
+    .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+}
+
+@media (max-width: 600px) {
+    .add-money-btn {
+        display: none;
+    }
+}
+/* Chart section */
+.chart-section {
+    background: var(--white);
+    padding: 28px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 26px;
+}
+
+.chart-box {
+    position: relative;
+    height: 300px;
+}
+/* =========================================
+   SPENDWISEY - PROFILE SETTINGS STYLES
+   Load this AFTER theme.css.
+========================================= */
+
+/* Avatar and name in the top bar are clickable */
+.profile .avatar,
+.profile span {
+    cursor: pointer;
+}
+
+/* When a photo is set, hide the letter and show the image */
+.avatar.has-photo,
+.avatar-large.has-photo {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: transparent;
+}
+
+/* Big avatar inside the popup */
+.avatar-large {
+    width: 84px;
+    height: 84px;
+    min-width: 84px;
+
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+
+    background: var(--primary-light);
+    color: var(--primary);
+
+    font-size: 30px;
+    font-weight: 700;
+
+    border: 3px solid white;
+    box-shadow: var(--shadow);
+}
+
+/* Popup */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    background: rgba(20, 30, 50, 0.45);
+}
+
+.modal[hidden] {
+    display: none;
+}
+
+.modal-card {
+    width: 100%;
+    max-width: 440px;
+    max-height: 90vh;
+    overflow-y: auto;
+
+    background: var(--white);
+    padding: 28px;
+    border-radius: 22px;
+    box-shadow: 0 25px 70px rgba(20, 30, 50, 0.25);
+}
+
+.modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 22px;
+}
+
+.modal-head h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--dark);
+}
+
+.modal-close {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--primary);
+
+    font-size: 20px;
+    line-height: 1;
+}
+
+.modal-close:hover {
+    background: var(--primary);
+    color: white;
+    transform: none;
+    box-shadow: none;
+}
+
+.modal-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+/* Photo row */
+.photo-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    margin-bottom: 10px;
+}
+
+.photo-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.photo-btn {
+    padding: 9px 16px;
+
+    border-radius: 10px;
+    background: var(--primary);
+    color: white;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+.photo-btn:hover {
+    background: var(--primary-dark);
+}
+
+.link-btn {
+    padding: 0;
+
+    background: none;
+    color: var(--red);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.link-btn:hover {
+    background: none;
+    color: var(--red);
+    transform: none;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.profile-email {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+/* Messages (red = error, green = success) */
+.profile-message {
+    min-height: 18px;
+
+    font-size: 13px;
+    color: var(--red);
+}
+
+.profile-message.ok {
+    color: var(--green);
+}
+
+/* Password form */
+.modal-card form {
+    grid-template-columns: 1fr;
+    gap: 14px;
+
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+.modal-card form[hidden],
+.reset-box[hidden],
+.google-note[hidden] {
+    display: none;
+}
+
+
+/* Forgot password box */
+.reset-box {
+    margin-top: 20px;
+    padding: 18px;
+
+    border-radius: 14px;
+    background: #f6f8fc;
+}
+
+.reset-box p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 4px 0 12px;
+}
+
+.secondary-btn {
+    background: var(--white);
+    color: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+.secondary-btn:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.google-note {
+    margin-top: 18px;
+    padding: 14px;
+
+    border-radius: 12px;
+    background: var(--primary-light);
+
+    color: var(--text);
+    font-size: 13px;
+}
+
+/* "Forgot password?" link on the login screen */
+.forgot-link {
+    justify-self: end;
+
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+}
+/* Four summary cards */
+.summary {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.balance-card {
+    grid-column: auto;
+}
+
+.budget-card h2 {
+    color: #8a5cf6;
+}
+
+@media (max-width: 1100px) {
+    .summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .summary {
+        grid-template-columns: 1fr;
+    }
+}
+/* Four summary cards */
+.summary {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.balance-card {
+    grid-column: auto;
+}
+
+.budget-card h2 {
+    color: #8a5cf6;
+}
+
+/* Four items in Financial Overview */
+.overview-content {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 1100px) {
+    .summary,
+    .overview-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .summary,
+    .overview-content {
+        grid-template-columns: 1fr;
+    }
+}
+/* Saved budgets in Settings */
+.budget-title {
+    margin-top: 28px;
+}
+
+.budget-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.budget-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 12px 16px;
+
+    border-radius: 12px;
+    background: #f6f8fc;
+
+    font-size: 14px;
+}
+
+.budget-row span {
+    flex: 1;
+}
+
+.budget-row strong {
+    color: var(--dark);
+}
+
+.budget-remove {
+    padding: 6px 12px;
+
+    background: var(--red-light);
+    color: var(--red);
+
+    font-size: 12px;
+}
+
+.budget-remove:hover {
+    background: #ffe2d6;
+    box-shadow: none;
+    transform: none;
+}
